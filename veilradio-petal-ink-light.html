@@ -130,6 +130,25 @@ body:not(.light-open) main{display:block;width:min(100%,540px)}
 .light-swatch{color:var(--readout-core);text-shadow:0 0 3px color-mix(in srgb,var(--beam) calc(var(--readout-glow)*100%),transparent),0 0 12px color-mix(in srgb,var(--beam) calc(var(--readout-glow)*100%),transparent)}
 @media(min-width:841px){.cabinet{position:static}}
 @media(min-width:841px){body.light-open .player-column{margin:0 auto;align-self:start;position:sticky;top:12px}}
+
+/* An embedded two-dimensional HSV picker, not an OS-dependent native dialog. */
+.spectrum-cab{border:1px solid #b1c8d3;background:#f2f7f9a0;padding:12px;margin:12px 0 18px;--picker-hue:49;--selected-color:#ffda33;--pick-x:100%;--pick-y:0%}
+.picker-targets{display:flex;align-items:center;gap:6px;margin-bottom:12px}
+.picker-targets button{display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 10px;min-width:73px;font:10px Optical,monospace;border:1px solid #b7cbd6;background:#f9fcfd;color:#476a78}
+.picker-targets button[aria-pressed=true]{border-color:#7396a7;background:#dceaf1;color:#244b5e}
+.picker-targets button i{display:block;width:9px;height:9px;border:1px solid #52738455;border-radius:50%;background:var(--target-col)}
+.picker-hex{margin-left:auto;font:11px Optical,monospace;color:#32596a}
+.color-field{position:relative;width:100%;height:176px;background:linear-gradient(to top,black,transparent),linear-gradient(to right,white,hsl(var(--picker-hue),100%,50%));border:1px solid #91a9b7;cursor:crosshair;touch-action:none;isolation:isolate;box-shadow:inset 0 0 0 1px #ffffff36}
+.color-cursor{position:absolute;left:var(--pick-x);top:var(--pick-y);width:15px;height:15px;border:2px solid white;box-shadow:0 0 0 1px #20333e,0 1px 6px #1c2c37a8;border-radius:50%;background:var(--selected-color);transform:translate(-50%,-50%);pointer-events:none}
+.spectrum-row{display:grid;grid-template-columns:57px minmax(0,1fr) 37px;gap:9px;align-items:center;margin-top:14px;font:9px Optical,monospace;color:#4b6e7c}
+.spectrum-row output{text-align:right}
+.spectrum-row input{appearance:none;min-width:0;width:100%;height:10px;border-radius:2px;margin:0;cursor:pointer;border:1px solid #9fb4be}
+.spectrum-row input.hue{background:linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)}
+.spectrum-row input.opacity-field{background:linear-gradient(to right,transparent,var(--selected-color)),repeating-conic-gradient(#d4dfe3 0% 25%,#f4f8f9 0% 50%) 0/10px 10px}
+.spectrum-row input::-webkit-slider-thumb{appearance:none;width:13px;height:17px;border-radius:2px;background:#fff;border:1px solid #9aadb9;box-shadow:0 1px 4px #41627080}
+.spectrum-row input::-moz-range-thumb{width:12px;height:16px;background:#fff;border:1px solid #9aadb9;border-radius:2px}
+.spectrum-info{display:flex;justify-content:space-between;gap:10px;margin-top:11px;font:9px Optical,monospace;color:#6b8895}
+@media(max-width:420px){.spectrum-cab{padding:9px}.color-field{height:158px}.picker-targets button{min-width:58px;padding:7px 8px}}
 </style></head><body><main><section class="player-column">
 <header class="heading"><div><h1 class="brand">veilradio.</h1><div class="sub">04 / PETAL INK<br>powder silk / optical matter</div></div><div class="heading-right">NR / 1.05<br><button class="source" id="source">+ AUDIO</button><button class="source edit-toggle" id="topEdit">INK / LIGHT</button></div></header>
 <div class="specimen"><span class="specimen-id">PÉTALE / 04</span><span class="specimen-id right">OPTICAL MATTER</span><div class="plane"><img class="petal" id="petal" alt="Flat Powder Silk rose petal"><div class="panel animated" id="panel" data-mode="ink"><button class="curve curve-shuffle cab-element" data-part="shuffle" id="shuffle" aria-label="Shuffle" aria-pressed="false"><svg viewBox="0 0 420 242" aria-hidden="true"><defs><path id="shuffleArc" d="M 45 198 C 40 70 180 30 395 32"/></defs><text text-anchor="middle"><textPath href="#shuffleArc" startOffset="50%" textLength="285" lengthAdjust="spacing">SHUFFLE</textPath></text></svg></button><button class="curve curve-repeat cab-element" data-part="repeat" id="repeat" aria-label="Repeat" aria-pressed="false"><svg viewBox="0 0 340 211" aria-hidden="true"><defs><path id="repeatArc" d="M 17 166 C 169 177 239 131 294 27"/></defs><text text-anchor="middle"><textPath href="#repeatArc" startOffset="50%" textLength="234" lengthAdjust="spacing">REPEAT</textPath></text></svg></button><span class="readout cab-readout cab-element" id="track" data-part="track">03</span><span class="readout cab-readout cab-element" id="time" data-part="time">03:27</span><div id="petalMetadata" class="petal-metadata"><div class="metadata-flow" id="metadataFlow"><span>ARTIST — TITLE</span></div></div><div class="seek cab-element" data-part="seek" id="seek"><input id="progress" type="range" min="0" max="1000" step="1" value="290" aria-label="Track progress"></div><div class="transport cab-transport"><button class="control cab-element" data-part="prev" id="prev" aria-label="Previous track"><span class="matrix"></span></button><button class="control main cab-element" data-part="play" id="play" aria-label="Play"><span class="matrix"></span></button><button class="control cab-element" data-part="next" id="next" aria-label="Next track"><span class="matrix"></span></button></div></div></div></div>
@@ -141,6 +160,14 @@ body:not(.light-open) main{display:block;width:min(100%,540px)}
  <p class="cab-instructions">All positions are fixed. Adjust the pigment and transmitted light directly on your specimen.</p>
  <div class="cab-section">
   <div class="cab-sectionhead"><span>01 / FULL COLOR</span><span>HSL + HEX</span></div>
+  <div class="spectrum-cab" aria-label="Full spectrum color picker">
+   <div class="picker-targets"><button id="pickInk" type="button" aria-pressed="false"><i></i>INK</button><button id="pickGlow" type="button" aria-pressed="true"><i></i>LIGHT</button><span id="pickerHex" class="picker-hex">#FFDA33</span></div>
+   <div id="colorField" class="color-field" tabindex="0" role="group" aria-label="Saturation and brightness color field. Use arrows or drag to select a shade."><div id="colorCursor" class="color-cursor" aria-hidden="true"></div></div>
+   <div class="spectrum-row"><label for="pickerHue">HUE</label><input id="pickerHue" class="hue" type="range" min="0" max="359.999" step="any" aria-label="Spectrum hue"><output id="pickerHueVal">49°</output></div>
+   <div class="spectrum-row"><label for="pickerOpacity">OPACITY</label><input id="pickerOpacity" class="opacity-field" type="range" min="0" max="100" step="1" aria-label="Selected color opacity"><output id="pickerOpacityVal">100%</output></div>
+   <div class="spectrum-info"><span>Drag to select any shade.</span><span id="pickerSV">S 100% · V 100%</span></div>
+  </div>
+
   <div class="palette-heading"><span>INK COLOR</span><input type="color" id="inkColor" aria-label="Ink full color palette"><input type="text" id="inkHex" class="hex" maxlength="7" aria-label="Ink hex color"></div>
   <div class="light-row"><label for="inkHue">Hue</label><input class="hue" type="range" id="inkHue" min="0" max="359" step="1"><output id="inkHueVal"></output></div>
   <div class="light-row"><label for="inkSat">Saturation</label><input class="sat" type="range" id="inkSat" min="0" max="100" step="1"><output id="inkSatVal"></output></div>
@@ -214,8 +241,28 @@ function hexToHsl(hex,lastHue){
 const presets=['#ffda33','#fff4df','#ffffff','#ff4b62','#ec80b9','#c49aff','#6d96ff','#61eaff','#c5ff3c','#203543'];
 function applyColor(prefix,hex){
  if(!/^#[0-9a-f]{6}$/i.test(hex))return false;
- const [h,s,l]=hexToHsl(hex,light[prefix+'Hue']);
+ const [h,s,l]=hexToHsl(hex,light[prefix+'Hue']);pickerTarget=prefix;
  Object.assign(light,{[prefix+'Hue']:h,[prefix+'Sat']:s,[prefix+'Lum']:l});refreshLight();return true
+}
+let pickerTarget='glow';
+const bounded=(n,a,b)=>Math.max(a,Math.min(b,n));
+function hsvFromHsl(prefix){
+ const h=light[prefix+'Hue'],s=light[prefix+'Sat']/100,l=light[prefix+'Lum']/100;
+ const v=l+s*Math.min(l,1-l);
+ return {h,s:v===0?0:2*(1-l/v),v};
+}
+function syncSpectrum(){
+ const f=hsvFromHsl(pickerTarget),cab=document.querySelector('.spectrum-cab'),hex=hslToHex(light[pickerTarget+'Hue'],light[pickerTarget+'Sat'],light[pickerTarget+'Lum']);
+ cab.style.setProperty('--picker-hue',f.h);cab.style.setProperty('--selected-color',hex);cab.style.setProperty('--pick-x',bounded(f.s*100,0,100)+'%');cab.style.setProperty('--pick-y',bounded((1-f.v)*100,0,100)+'%');
+ $('pickerHex').textContent=hex.toUpperCase();$('pickerHue').value=f.h;$('pickerHueVal').textContent=Math.floor(f.h)+'°';
+ $('pickerOpacity').value=light[pickerTarget+'Opacity'];$('pickerOpacityVal').textContent=light[pickerTarget+'Opacity']+'%';
+ $('pickerSV').textContent='S '+Math.round(f.s*100)+'% · V '+Math.round(f.v*100)+'%';
+ for(const [target,id] of [['ink','pickInk'],['glow','pickGlow']]){const b=$(id);b.setAttribute('aria-pressed',String(target===pickerTarget));b.style.setProperty('--target-col',hslToHex(light[target+'Hue'],light[target+'Sat'],light[target+'Lum']))}
+}
+function setHSV(h,s,v){
+ h=bounded(h,0,359.99999);s=bounded(s,0,1);v=bounded(v,0,1);
+ const l=v*(1-s/2),sat=l===0||l===1?0:(v-l)/Math.min(l,1-l);
+ light[pickerTarget+'Hue']=h;light[pickerTarget+'Sat']=bounded(sat*100,0,100);light[pickerTarget+'Lum']=l*100;refreshLight();
 }
 function refreshLight(){
  const r=document.documentElement.style,spread=2+light.spread*.16,op=light.glowOpacity/100;
@@ -229,10 +276,21 @@ function refreshLight(){
   $(prefix+'Color').value=hex;$(prefix+'Hex').value=hex.toUpperCase();
   for(const t of ['Sat','Lum']){const el=$(prefix+t);el.style.setProperty('--palette-hue',h);el.style.setProperty('--palette-sat',s+'%');el.style.setProperty('--palette-lum',l+'%')}
  }
+ syncSpectrum();
  for(const b of $('lightPresets').children)b.setAttribute('aria-pressed',String(hslToHex(light.glowHue,light.glowSat,light.glowLum)===b.dataset.color));
  try{localStorage.setItem(lightKey,JSON.stringify(light));$('cabStatus').textContent='SAVED LOCALLY'}catch{$('cabStatus').textContent='LOCAL SAVE UNAVAILABLE'}
 }
-for(const k in light)$(k).oninput=()=>{light[k]=Number($(k).value);refreshLight()};
+for(const k in light)$(k).oninput=()=>{if(k.startsWith('ink'))pickerTarget='ink';if(k.startsWith('glow'))pickerTarget='glow';light[k]=Number($(k).value);refreshLight()};
+$('pickInk').onclick=()=>{pickerTarget='ink';syncSpectrum()};$('pickGlow').onclick=()=>{pickerTarget='glow';syncSpectrum()};
+$('pickerHue').oninput=()=>{const f=hsvFromHsl(pickerTarget);setHSV(Number($('pickerHue').value),f.s,f.v)};
+$('pickerOpacity').oninput=()=>{light[pickerTarget+'Opacity']=Number($('pickerOpacity').value);refreshLight()};
+const colorField=$('colorField');let activePointer=null;
+function pointShade(e){const r=colorField.getBoundingClientRect(),s=(e.clientX-r.left)/r.width,v=1-(e.clientY-r.top)/r.height;setHSV(hsvFromHsl(pickerTarget).h,s,v)}
+colorField.addEventListener('pointerdown',e=>{if(e.button!==0)return;activePointer=e.pointerId;colorField.setPointerCapture(e.pointerId);pointShade(e)});
+colorField.addEventListener('pointermove',e=>{if(e.pointerId===activePointer)pointShade(e)});
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])colorField.addEventListener(ev,e=>{if(e.pointerId===activePointer)activePointer=null});
+colorField.addEventListener('keydown',e=>{const f=hsvFromHsl(pickerTarget),d=e.shiftKey?.05:.01;if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();setHSV(f.h,f.s+(e.key==='ArrowRight'?d:e.key==='ArrowLeft'?-d:0),f.v+(e.key==='ArrowUp'?d:e.key==='ArrowDown'?-d:0))});
+
 for(const prefix of ['ink','glow']){
  $(prefix+'Color').oninput=e=>applyColor(prefix,e.target.value);
  const el=$(prefix+'Hex');el.onchange=()=>{let hex=el.value.trim();if(!hex.startsWith('#'))hex='#'+hex;if(!applyColor(prefix,hex)){refreshLight();toast('ENTER A SIX-DIGIT HEX COLOR')}};
