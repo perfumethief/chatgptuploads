@@ -105,9 +105,34 @@ body.light-open .cabinet{display:block}
 body:not(.light-open) .cabinet{display:none}
 body:not(.light-open) main{display:block;width:min(100%,540px)}
 @media(max-width:420px){.light-row{grid-template-columns:105px minmax(70px,1fr) 35px;gap:7px;font-size:9px}}
+
+/* Full-spectrum pigment and transmitted light. Color shades are independent of intensity. */
+:root{--ink-sat:47%;--ink-lum:44%;--ink-alpha:1;--glow-sat:100%;--glow-lum:60%;--pigment:hsl(var(--ink-hue) var(--ink-sat) var(--ink-lum)/var(--ink-alpha));--beam:hsl(var(--light-hue) var(--glow-sat) var(--glow-lum));--hot:color-mix(in srgb,var(--beam),white 82%)}
+#panel .curve[aria-pressed=true] text{filter:drop-shadow(0 0 calc(var(--radius)*.15) color-mix(in srgb,var(--beam) calc(var(--label-glow)*100%),transparent)) drop-shadow(0 0 calc(var(--radius)*.48) color-mix(in srgb,var(--beam) calc(var(--label-glow)*100%),transparent)) drop-shadow(0 0 var(--radius) color-mix(in srgb,var(--beam) calc(var(--label-glow)*100%),transparent))}
+#panel .cab-readout{text-shadow:0 0 1px color-mix(in srgb,var(--beam) calc(var(--readout-glow)*100%),transparent),0 0 calc(var(--radius)*.28) color-mix(in srgb,var(--beam) calc(var(--readout-glow)*100%),transparent),0 0 calc(var(--radius)*.62) color-mix(in srgb,var(--beam) calc(var(--readout-glow)*100%),transparent),0 0 calc(var(--radius)*1.13) color-mix(in srgb,var(--beam) calc(var(--readout-glow)*100%),transparent)}
+#panel .seek i.current{box-shadow:0 0 calc(var(--radius)*.25) color-mix(in srgb,var(--beam) calc(var(--transport)*100%),transparent),0 0 var(--radius) color-mix(in srgb,var(--beam) calc(var(--transport)*100%),transparent)}
+#panel .matrix{filter:drop-shadow(0 0 calc(var(--radius)*.17) color-mix(in srgb,var(--beam) calc(var(--transport)*100%),transparent)) drop-shadow(0 0 calc(var(--radius)*.65) color-mix(in srgb,var(--beam) calc(var(--transport)*100%),transparent))}
+#panel .petal-metadata{position:absolute;left:49.25%;top:41.5%;width:67.7%;transform:translate(-50%,-50%);overflow:hidden;white-space:nowrap;color:var(--pigment);font:clamp(11px,3.25vw,17px) PetalInk,monospace;line-height:1.4;letter-spacing:-.025em;text-align:center;pointer-events:none}
+#panel .metadata-flow{display:inline-flex;gap:24px;width:max-content;max-width:none;white-space:nowrap;text-transform:uppercase}
+#panel .metadata-flow.marquee{animation:metadata-scroll var(--scroll-time,12s) linear infinite;display:flex}
+@keyframes metadata-scroll{from{transform:translateX(0)}to{transform:translateX(var(--scroll-distance))}}
+@media(prefers-reduced-motion:reduce){#panel .metadata-flow.marquee{animation:none}}
+.palette-heading{display:grid;grid-template-columns:minmax(0,1fr) 34px 86px;gap:8px;align-items:center;margin-top:15px;font:10px Optical,monospace;color:#365b6a}
+.palette-heading:not(:first-child){padding-top:6px}
+.palette-heading input[type=color]{appearance:none;-webkit-appearance:none;border:1px solid #afc6d0;width:34px;height:27px;background:#edf4f7;cursor:pointer;padding:3px}
+.palette-heading input[type=color]::-webkit-color-swatch-wrapper{padding:0}.palette-heading input[type=color]::-webkit-color-swatch{border:0}
+.palette-heading .hex{border:1px solid #b5cbd4;background:#f6fafb;padding:6px 7px;width:100%;font:11px Optical,monospace;text-transform:uppercase;color:#365b6a}
+.light-row .sat{background:linear-gradient(to right,hsl(var(--palette-hue,0) 0% var(--palette-lum,50%)),hsl(var(--palette-hue,0) 100% var(--palette-lum,50%)))}
+.light-row .lum{background:linear-gradient(to right,#000,hsl(var(--palette-hue,0) var(--palette-sat,100%) 50%),#fff)}
+.light-presets{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:12px 0}
+.light-presets button{aspect-ratio:1;border:1px solid #89a3b0;border-radius:50%;background:var(--color);min-width:0;box-shadow:0 1px 2px #5b7b8722}
+.light-presets button[aria-pressed=true]{outline:1.5px solid #335e73;outline-offset:2px}
+.light-swatch{color:var(--readout-core);text-shadow:0 0 3px color-mix(in srgb,var(--beam) calc(var(--readout-glow)*100%),transparent),0 0 12px color-mix(in srgb,var(--beam) calc(var(--readout-glow)*100%),transparent)}
+@media(min-width:841px){.cabinet{position:static}}
+@media(min-width:841px){body.light-open .player-column{margin:0 auto;align-self:start;position:sticky;top:12px}}
 </style></head><body><main><section class="player-column">
 <header class="heading"><div><h1 class="brand">veilradio.</h1><div class="sub">04 / PETAL INK<br>powder silk / optical matter</div></div><div class="heading-right">NR / 1.05<br><button class="source" id="source">+ AUDIO</button><button class="source edit-toggle" id="topEdit">INK / LIGHT</button></div></header>
-<div class="specimen"><span class="specimen-id">PÉTALE / 04</span><span class="specimen-id right">OPTICAL MATTER</span><div class="plane"><img class="petal" id="petal" alt="Flat Powder Silk rose petal"><div class="panel animated" id="panel" data-mode="ink"><button class="curve curve-shuffle cab-element" data-part="shuffle" id="shuffle" aria-label="Shuffle" aria-pressed="false"><svg viewBox="0 0 420 242" aria-hidden="true"><defs><path id="shuffleArc" d="M 45 198 C 40 70 180 30 395 32"/></defs><text text-anchor="middle"><textPath href="#shuffleArc" startOffset="50%" textLength="285" lengthAdjust="spacing">SHUFFLE</textPath></text></svg></button><button class="curve curve-repeat cab-element" data-part="repeat" id="repeat" aria-label="Repeat" aria-pressed="false"><svg viewBox="0 0 340 211" aria-hidden="true"><defs><path id="repeatArc" d="M 17 166 C 169 177 239 131 294 27"/></defs><text text-anchor="middle"><textPath href="#repeatArc" startOffset="50%" textLength="234" lengthAdjust="spacing">REPEAT</textPath></text></svg></button><span class="readout cab-readout cab-element" id="track" data-part="track">03</span><span class="readout cab-readout cab-element" id="time" data-part="time">03:27</span><div class="seek cab-element" data-part="seek" id="seek"><input id="progress" type="range" min="0" max="1000" step="1" value="290" aria-label="Track progress"></div><div class="transport cab-transport"><button class="control cab-element" data-part="prev" id="prev" aria-label="Previous track"><span class="matrix"></span></button><button class="control main cab-element" data-part="play" id="play" aria-label="Play"><span class="matrix"></span></button><button class="control cab-element" data-part="next" id="next" aria-label="Next track"><span class="matrix"></span></button></div></div></div></div>
+<div class="specimen"><span class="specimen-id">PÉTALE / 04</span><span class="specimen-id right">OPTICAL MATTER</span><div class="plane"><img class="petal" id="petal" alt="Flat Powder Silk rose petal"><div class="panel animated" id="panel" data-mode="ink"><button class="curve curve-shuffle cab-element" data-part="shuffle" id="shuffle" aria-label="Shuffle" aria-pressed="false"><svg viewBox="0 0 420 242" aria-hidden="true"><defs><path id="shuffleArc" d="M 45 198 C 40 70 180 30 395 32"/></defs><text text-anchor="middle"><textPath href="#shuffleArc" startOffset="50%" textLength="285" lengthAdjust="spacing">SHUFFLE</textPath></text></svg></button><button class="curve curve-repeat cab-element" data-part="repeat" id="repeat" aria-label="Repeat" aria-pressed="false"><svg viewBox="0 0 340 211" aria-hidden="true"><defs><path id="repeatArc" d="M 17 166 C 169 177 239 131 294 27"/></defs><text text-anchor="middle"><textPath href="#repeatArc" startOffset="50%" textLength="234" lengthAdjust="spacing">REPEAT</textPath></text></svg></button><span class="readout cab-readout cab-element" id="track" data-part="track">03</span><span class="readout cab-readout cab-element" id="time" data-part="time">03:27</span><div id="petalMetadata" class="petal-metadata"><div class="metadata-flow" id="metadataFlow"><span>ARTIST — TITLE</span></div></div><div class="seek cab-element" data-part="seek" id="seek"><input id="progress" type="range" min="0" max="1000" step="1" value="290" aria-label="Track progress"></div><div class="transport cab-transport"><button class="control cab-element" data-part="prev" id="prev" aria-label="Previous track"><span class="matrix"></span></button><button class="control main cab-element" data-part="play" id="play" aria-label="Play"><span class="matrix"></span></button><button class="control cab-element" data-part="next" id="next" aria-label="Next track"><span class="matrix"></span></button></div></div></div></div>
 <div class="under"><div class="song" id="song">PETAL / LIGHT SPECIMEN<small>DEMO PREVIEW · IMPORT AUDIO FOR SOUND</small></div><div class="status" id="status"><i></i><span>STANDBY</span></div></div>
 <div class="downloads"><a id="png" download="veilradio-petal-reference.png">PETAL / PNG</a><a id="font" download="veilradio-petal-ink-dry.otf">DRY INK / OTF</a><a id="transportPng" download="veilradio-ink-transport.png">TRANSPORT / PNG</a></div>
 </section>
@@ -115,9 +140,18 @@ body:not(.light-open) main{display:block;width:min(100%,540px)}
  <div class="cab-head"><div><div class="cab-kicker">04 / OPTICAL MATTER</div><h2>Ink / light cabinet</h2><div class="cab-sub">POWDER SILK · GEOMETRY LOCKED</div></div><button class="cab-exit" id="closeCabinet">CLOSE</button></div>
  <p class="cab-instructions">All positions are fixed. Adjust the pigment and transmitted light directly on your specimen.</p>
  <div class="cab-section">
-  <div class="cab-sectionhead"><span>01 / PIGMENT</span><span>DRY INK</span></div>
-  <div class="light-row"><label for="inkHue">Ink hue</label><input class="hue" type="range" id="inkHue" min="0" max="359" step="1"><output id="inkHueVal"></output></div>
-  <div class="light-row"><label for="glowHue">Light hue</label><input class="hue" type="range" id="glowHue" min="0" max="359" step="1"><output id="glowHueVal"></output></div>
+  <div class="cab-sectionhead"><span>01 / FULL COLOR</span><span>HSL + HEX</span></div>
+  <div class="palette-heading"><span>INK COLOR</span><input type="color" id="inkColor" aria-label="Ink full color palette"><input type="text" id="inkHex" class="hex" maxlength="7" aria-label="Ink hex color"></div>
+  <div class="light-row"><label for="inkHue">Hue</label><input class="hue" type="range" id="inkHue" min="0" max="359" step="1"><output id="inkHueVal"></output></div>
+  <div class="light-row"><label for="inkSat">Saturation</label><input class="sat" type="range" id="inkSat" min="0" max="100" step="1"><output id="inkSatVal"></output></div>
+  <div class="light-row"><label for="inkLum">Lightness</label><input class="lum" type="range" id="inkLum" min="0" max="100" step="1"><output id="inkLumVal"></output></div>
+  <div class="light-row"><label for="inkOpacity">Opacity</label><input type="range" id="inkOpacity" min="0" max="100" step="1"><output id="inkOpacityVal"></output></div>
+  <div class="palette-heading"><span>LIGHT COLOR</span><input type="color" id="glowColor" aria-label="Light full color palette"><input type="text" id="glowHex" class="hex" maxlength="7" aria-label="Light hex color"></div>
+  <div class="light-row"><label for="glowHue">Hue</label><input class="hue" type="range" id="glowHue" min="0" max="359" step="1"><output id="glowHueVal"></output></div>
+  <div class="light-row"><label for="glowSat">Saturation</label><input class="sat" type="range" id="glowSat" min="0" max="100" step="1"><output id="glowSatVal"></output></div>
+  <div class="light-row"><label for="glowLum">Lightness</label><input class="lum" type="range" id="glowLum" min="0" max="100" step="1"><output id="glowLumVal"></output></div>
+  <div class="light-row"><label for="glowOpacity">Opacity</label><input type="range" id="glowOpacity" min="0" max="100" step="1"><output id="glowOpacityVal"></output></div>
+  <div class="light-presets" id="lightPresets" aria-label="Light color presets"></div>
   <div class="swatch-row"><span class="ink-swatch" id="pigmentSample">PÉTALE</span><span class="light-swatch" id="lightSample">03:27</span></div>
  </div>
  <div class="cab-section">
@@ -130,7 +164,7 @@ body:not(.light-open) main{display:block;width:min(100%,540px)}
  </div>
  <div class="cab-section">
   <div class="cab-sectionhead"><span>03 / ARRANGEMENT</span><span id="cabStatus">SAVED LOCALLY</span></div>
-  <div class="cab-actions"><button class="cab-primary" id="copyLighting">COPY LIGHT SETTINGS</button><button id="resetLight">RESET LIGHT</button></div>
+  <div class="cab-actions"><button class="cab-primary" id="copyLighting">COPY LIGHT SETTINGS</button><button id="resetLight">RESTORE 49° YELLOW</button></div>
   <p class="cab-instructions small" style="margin-top:12px">Export your chosen hues and glow, without changing any positions.</p>
  </div>
  <div class="cab-section end-section">
@@ -157,7 +191,7 @@ const fmt=n=>Number.isFinite(n)?String(Math.floor(n/60)).padStart(2,'0')+':'+Str
 function render(){let d=tracks.length?audio.duration:207,t=tracks.length?audio.currentTime:demo,p=d>0?t/d:0,playing=tracks.length?!audio.paused:demoRun;$('track').textContent=tracks.length?String(idx+1).padStart(2,'0'):'03';$('time').textContent=fmt(d);range.value=Math.round(p*1000);const k=Math.round(p*(dots.length-1));dots.forEach((i,j)=>{i.classList.toggle('done',j<k);i.classList.toggle('current',j===k)});panel.classList.toggle('playing',playing);$('status').classList.toggle('on',playing);$('status').querySelector('span').textContent=playing?'TRANSMITTING':'STANDBY';if($('play').getAttribute('aria-label')!==(playing?'Pause':'Play')){glyph('play',playing?'pause':'play');$('play').setAttribute('aria-label',playing?'Pause':'Play')}}
 function playAudio(){audio.play().catch(()=>toast('UNSUPPORTED AUDIO FORMAT'))}
 function nextIndex(){if(shuffle&&tracks.length>1)return (idx+1+Math.floor(Math.random()*(tracks.length-1)))%tracks.length;return idx+1}
-function load(n,play){idx=(n+tracks.length)%tracks.length;audio.src=tracks[idx].url;$('song').replaceChildren(document.createTextNode(tracks[idx].title));let small=document.createElement('small');small.textContent=tracks[idx].artist;$('song').append(small);if(play)playAudio();render()}
+function load(n,play){idx=(n+tracks.length)%tracks.length;audio.src=tracks[idx].url;$('song').replaceChildren(document.createTextNode(tracks[idx].title));let small=document.createElement('small');small.textContent=tracks[idx].artist;$('song').append(small);updateMetadata();if(play)playAudio();render()}
 $('source').onclick=()=>$('files').click();$('files').onchange=e=>{const fs=[...e.target.files];if(!fs.length)return;tracks.forEach(t=>URL.revokeObjectURL(t.url));tracks=fs.map(f=>{const s=f.name.replace(/\.[^.]+$/,'').split(' - ');return{title:s.length>1?s.slice(1).join(' - '):s[0],artist:s.length>1?s[0]:'LOCAL AUDIO',url:URL.createObjectURL(f)}});demoRun=false;load(0,false);toast(tracks.length+' AUDIO FILES IMPORTED');e.target.value=''};
 $('play').onclick=()=>{if(tracks.length){audio.paused?playAudio():audio.pause()}else{demoRun=!demoRun;toast(demoRun?'DEMO / IMPORT AUDIO FOR SOUND':'DEMO PAUSED')}render()};
 $('next').onclick=()=>{if(tracks.length)load(nextIndex(),!audio.paused);else{demo=0;render()}};$('prev').onclick=()=>{if(tracks.length)load(idx-1,!audio.paused);else{demo=Math.max(0,demo-15);render()}};
@@ -165,25 +199,65 @@ $('shuffle').onclick=()=>{shuffle=!shuffle;$('shuffle').setAttribute('aria-press
 audio.ontimeupdate=audio.onloadedmetadata=audio.onplay=audio.onpause=render;audio.onended=()=>{if(tracks.length)load(nextIndex(),true)};audio.onerror=()=>toast('AUDIO COULD NOT BE PLAYED');setInterval(()=>{if(demoRun&&!tracks.length){demo+=.25;if(demo>=207)demo=0;render()}},250);render();
 
 // User-selected arrangement, fixed; lighting is the only editable property.
-const LIGHT_DEFAULTS={inkHue:347,glowHue:347,transportGlow:0,readoutGlow:85,labelGlow:88,spread:76};
+const LIGHT_DEFAULTS={inkHue:0,inkSat:47,inkLum:44,inkOpacity:100,glowHue:49,glowSat:100,glowLum:60,glowOpacity:100,transportGlow:0,readoutGlow:93,labelGlow:94,spread:0};
 const lightKey='veilradio.petal.inklight.105.v1';
 let light={...LIGHT_DEFAULTS};
-try{const saved=JSON.parse(localStorage.getItem(lightKey)||'{}');for(const k in light){if(Number.isFinite(saved[k]))light[k]=Math.max(0,Math.min(k.endsWith('Hue')?359:100,saved[k]))}}catch{}
+try{const saved=JSON.parse(localStorage.getItem(lightKey)||'{}');for(const k in light){if(Number.isFinite(saved[k]))light[k]=Math.max(0,Math.min(k.endsWith('Hue')?359.99999:100,saved[k]))}}catch{}
+function hslToHex(h,s,l){
+ s/=100;l/=100;const a=s*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,'0')};return '#'+f(0)+f(8)+f(4)
+}
+function hexToHsl(hex,lastHue){
+ const [r,g,b]=[1,3,5].map(n=>parseInt(hex.slice(n,n+2),16)/255),max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min,l=(max+min)/2;let h=lastHue,s=0;
+ if(d){s=d/(1-Math.abs(2*l-1));h=60*(max===r?((g-b)/d)%6:max===g?(b-r)/d+2:(r-g)/d+4);h=(h+360)%360}
+ return [Number(h.toFixed(5)),Number((s*100).toFixed(5)),Number((l*100).toFixed(5))]
+}
+const presets=['#ffda33','#fff4df','#ffffff','#ff4b62','#ec80b9','#c49aff','#6d96ff','#61eaff','#c5ff3c','#203543'];
+function applyColor(prefix,hex){
+ if(!/^#[0-9a-f]{6}$/i.test(hex))return false;
+ const [h,s,l]=hexToHsl(hex,light[prefix+'Hue']);
+ Object.assign(light,{[prefix+'Hue']:h,[prefix+'Sat']:s,[prefix+'Lum']:l});refreshLight();return true
+}
 function refreshLight(){
- const r=document.documentElement.style,spread=2+light.spread*.16;
- r.setProperty('--ink-hue',light.inkHue);r.setProperty('--light-hue',light.glowHue);
- r.setProperty('--transport',light.transportGlow/100);r.setProperty('--readout-glow',light.readoutGlow/100);r.setProperty('--label-glow',light.labelGlow/100);
- r.setProperty('--radius',spread+'px');r.setProperty('--readout-core','color-mix(in srgb,var(--pigment),var(--hot) '+light.readoutGlow+'%)');
- for(const k in light){$(k).value=light[k];$(k+'Val').textContent=light[k]+(k.endsWith('Hue')?'°':'%')}
+ const r=document.documentElement.style,spread=2+light.spread*.16,op=light.glowOpacity/100;
+ r.setProperty('--ink-hue',light.inkHue);r.setProperty('--ink-sat',light.inkSat+'%');r.setProperty('--ink-lum',light.inkLum+'%');r.setProperty('--ink-alpha',light.inkOpacity/100);
+ r.setProperty('--light-hue',light.glowHue);r.setProperty('--glow-sat',light.glowSat+'%');r.setProperty('--glow-lum',light.glowLum+'%');
+ r.setProperty('--transport',light.transportGlow/100*op);r.setProperty('--readout-glow',light.readoutGlow/100*op);r.setProperty('--label-glow',light.labelGlow/100*op);
+ r.setProperty('--radius',spread+'px');r.setProperty('--readout-core','color-mix(in srgb,var(--pigment),var(--hot) '+light.readoutGlow*op+'%)');
+ for(const k in light){$(k).value=light[k];$(k+'Val').textContent=Math.round(light[k])+(k.endsWith('Hue')?'°':'%')}
+ for(const prefix of ['ink','glow']){
+  const h=light[prefix+'Hue'],s=light[prefix+'Sat'],l=light[prefix+'Lum'],hex=hslToHex(h,s,l);
+  $(prefix+'Color').value=hex;$(prefix+'Hex').value=hex.toUpperCase();
+  for(const t of ['Sat','Lum']){const el=$(prefix+t);el.style.setProperty('--palette-hue',h);el.style.setProperty('--palette-sat',s+'%');el.style.setProperty('--palette-lum',l+'%')}
+ }
+ for(const b of $('lightPresets').children)b.setAttribute('aria-pressed',String(hslToHex(light.glowHue,light.glowSat,light.glowLum)===b.dataset.color));
  try{localStorage.setItem(lightKey,JSON.stringify(light));$('cabStatus').textContent='SAVED LOCALLY'}catch{$('cabStatus').textContent='LOCAL SAVE UNAVAILABLE'}
 }
 for(const k in light)$(k).oninput=()=>{light[k]=Number($(k).value);refreshLight()};
+for(const prefix of ['ink','glow']){
+ $(prefix+'Color').oninput=e=>applyColor(prefix,e.target.value);
+ const el=$(prefix+'Hex');el.onchange=()=>{let hex=el.value.trim();if(!hex.startsWith('#'))hex='#'+hex;if(!applyColor(prefix,hex)){refreshLight();toast('ENTER A SIX-DIGIT HEX COLOR')}};
+ el.onkeydown=e=>{if(e.key==='Enter')el.blur()};
+}
+for(const color of presets){const b=document.createElement('button');b.type='button';b.style.setProperty('--color',color);b.dataset.color=color;b.setAttribute('aria-label','Light color '+color);b.title=color;b.onclick=()=>applyColor('glow',color);$('lightPresets').append(b)}
 function setCabinet(open){document.body.classList.toggle('light-open',open);$('topEdit').setAttribute('aria-expanded',String(open));$('topEdit').textContent=open?'INK / LIGHT [ON]':'INK / LIGHT'}
 $('topEdit').onclick=()=>setCabinet(!document.body.classList.contains('light-open'));$('closeCabinet').onclick=()=>setCabinet(false);
-$('resetLight').onclick=()=>{light={...LIGHT_DEFAULTS};refreshLight();toast('DEFAULT LIGHT RESTORED')};
-$('copyLighting').onclick=async()=>{const t=JSON.stringify({name:'veilradio. / Petal Ink — Powder Silk',version:1.05,material:'ink',geometry:'locked',light},null,2);try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok){toast('COPY UNAVAILABLE');return}}toast('LIGHT SETTINGS COPIED')};
+$('resetLight').onclick=()=>{light={...LIGHT_DEFAULTS};refreshLight();toast('PALE YELLOW RESTORED')};
+$('copyLighting').onclick=async()=>{const t=JSON.stringify({name:'veilradio. / Petal Ink — Powder Silk',version:1.05,material:'ink',geometry:'locked',light:{...light,inkHex:$('inkColor').value,glowHex:$('glowColor').value}},null,2);try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok){toast('COPY UNAVAILABLE');return}}toast('LIGHT SETTINGS COPIED')};
 const sample=document.createElement('img');sample.src=$('transportPng').href;sample.alt='Transparent dry-ink previous, play and next dot stamps';$('stampPreview').append(sample);
 for(const [k,src] of Object.entries(stamps)){const a=document.createElement('a');a.href=src;a.download='veilradio-ink-'+k+'.png';a.textContent=k.toUpperCase()+' / PNG';$('stampDownloads').append(a)}
+function setMetadata(text){
+ const box=$('petalMetadata'),flow=$('metadataFlow');
+ flow.replaceChildren();flow.classList.remove('marquee');
+ const first=document.createElement('span');first.textContent=text;flow.append(first);
+ box.setAttribute('aria-label',text);
+ requestAnimationFrame(()=>{
+  if(first.parentElement!==flow)return;
+  const w=first.getBoundingClientRect().width;
+  if(w>box.clientWidth+2){const clone=first.cloneNode(true);clone.setAttribute('aria-hidden','true');flow.append(clone);flow.style.setProperty('--scroll-distance',-(w+24)+'px');flow.style.setProperty('--scroll-time',Math.max(6,(w+24)/28)+'s');flow.classList.add('marquee')}
+ });
+}
+function updateMetadata(){const t=tracks[idx];setMetadata(t?(t.artist==='LOCAL AUDIO'?t.title:t.artist+' — '+t.title):'ARTIST — TITLE')}
+let previousMeta=null;new ResizeObserver(()=>{updateMetadata()}).observe($('petalMetadata'));document.fonts.ready.then(updateMetadata);updateMetadata();
 refreshLight();setCabinet(true);
 
 </script></body></html>
